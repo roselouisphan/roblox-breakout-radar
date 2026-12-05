@@ -111,11 +111,18 @@ def prob(f):
 
 
 def kind_range(drift):
-    """Breakout-count range implied by the week's platform drift."""
-    if drift < -0.0175:
+    """Breakout-count range implied by the week's platform drift.
+
+    Practice weeks cluster near -0.024 (nothing breaks out), -0.010 (quiet),
+    0.000 (normal) and +0.025 (viral). The null cut sits a little past the
+    midpoint because naming games in an empty week loses the whole test.
+    """
+    if drift < -0.018:
         return None  # a week where nothing breaks out
-    if drift < -0.004:
+    if drift < -0.0055:
         return (2, 4)
+    if drift < -0.0025:
+        return (2, 8)  # too close to call between quiet and normal
     if drift < 0.012:
         return (4, 8)
     return (11, 18)
