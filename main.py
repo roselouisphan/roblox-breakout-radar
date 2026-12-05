@@ -123,8 +123,10 @@ def kind_range(drift):
         return (2, 4)
     if drift < -0.0025:
         return (2, 8)  # too close to call between quiet and normal
-    if drift < 0.012:
+    if drift < 0.009:
         return (4, 8)
+    if drift < 0.015:
+        return (4, 18)  # too close to call between normal and viral
     return (11, 18)
 
 
